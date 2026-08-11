@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixiWishh ✨ Cute & Sparkly Jewelry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fcf8f2;
+            --pure-white: #ffffff;
+            --soft-pink: #ffb7c5;
+            --deep-pink: #ff8fa3;
+            --light-purple: #e2d1f9;
+            --text-dark: #4a3b4c;
+            --accent-gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background: linear-gradient(90deg, var(--soft-pink), var(--light-purple));
+            text-align: center;
+            padding: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--text-dark);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--pure-white);
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed var(--soft-pink);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .pixiwishh-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .pixiwishh-header h1 {
+            font-family: 'Fredoka', cursive;
+            font-size: 1.8rem;
+            color: var(--deep-pink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--deep-pink);
+        }
+
+        .cart-link-btn {
+            background-color: var(--bg-cream);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 2px solid var(--soft-pink);
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .cart-link-btn:hover {
+            background-color: var(--soft-pink);
+        }
+
+        .cart-badge {
+            background-color: var(--deep-pink);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.8rem;
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--pure-white);
+            min-width: 180px;
+            box-shadow: 0 8px 25px rgba(74, 59, 76, 0.1);
+            z-index: 1001;
+            border-radius: 15px;
+            border: 2px dashed var(--soft-pink);
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 0;
+            margin-top: 10px;
+        }
+
+        .dropdown::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 10px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark);
+            padding: 10px 20px;
+            text-decoration: none;
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--bg-cream);
+            color: var(--deep-pink);
+        }
+
+        /* Hero / Banner Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 183, 197, 0.25), rgba(226, 209, 249, 0.35));
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 2px dashed var(--soft-pink);
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka', cursive;
+            font-size: 3.2rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .hero h1 span {
+            color: var(--deep-pink);
+        }
+
+        .hero-tagline {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--deep-pink);
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            color: #6d586e;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--soft-pink), var(--light-purple));
+            color: var(--text-dark);
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 143, 163, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 143, 163, 0.5);
+        }
+
+        /* Shared Container Styles */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Fredoka', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+        }
+
+        /* Grid Layouts */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--pure-white);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(74, 59, 76, 0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            border-color: var(--soft-pink);
+            transform: translateY(-5px);
+        }
+
+        .badge-best-seller {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(45deg, var(--deep-pink), var(--light-purple));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(255, 143, 163, 0.4);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-family: 'Fredoka', cursive;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #7a687c;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-family: 'Fredoka', cursive;
+            font-size: 1.2rem;
+            color: var(--deep-pink);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Uniform Image Containers */
+        .img-wrapper {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background-color: #faf5f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .product-img {
+            transform: scale(1.03);
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(45deg, var(--soft-pink), var(--light-purple));
+            color: var(--text-dark);
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 10px rgba(255, 143, 163, 0.2);
+            margin-top: auto;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 143, 163, 0.4);
+        }
+
+        .sub-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .tag {
+            background-color: var(--bg-cream);
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .tag-soon {
+            background-color: var(--light-purple);
+            color: var(--text-dark);
+        }
+
+        /* Coming Soon Cards */
+        .coming-soon-card {
+            background: linear-gradient(135deg, rgba(255, 183, 197, 0.2), rgba(226, 209, 249, 0.3));
+            border: 2px dashed var(--soft-pink);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .coming-soon-card h3 {
+            font-family: 'Fredoka', cursive;
+            font-size: 1.8rem;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+        }
+
+        .coming-soon-card p {
+            font-size: 1.05rem;
+            color: #7a687c;
+            font-weight: 500;
+        }
+
+        .coming-soon-icon {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        /* Deals Section */
+        .deals-card-large {
+            background: linear-gradient(135deg, var(--light-purple), var(--soft-pink));
+            border-radius: 25px;
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            box-shadow: 0 10px 30px rgba(74, 59, 76, 0.1);
+        }
+
+        .deals-content {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .deals-content h3 {
+            font-family: 'Fredoka', cursive;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .deals-content p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .deal-price {
+            font-family: 'Fredoka', cursive;
+            font-size: 1.5rem;
+            color: var(--deep-pink);
+            background: var(--pure-white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .deals-image-container {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .deal-img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 20px;
+            border: 4px solid var(--pure-white);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* About Section */
+        .about-section {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 40px;
+            background-color: var(--pure-white);
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(74, 59, 76, 0.05);
+            border: 2px dashed var(--soft-pink);
+        }
+
+        .about-section h2 {
+            font-family: 'Fredoka', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .about-section p {
+            font-size: 1.1rem;
+            color: #6d586e;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- Social Section Styles --- */
+        .social-section {
+            text-align: center;
+            margin: 60px auto;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        .social-header-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .social-handle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(220, 39, 67, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .social-handle-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 22px rgba(220, 39, 67, 0.4);
+        }
+
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .insta-card {
+            position: relative;
+            background: var(--pure-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(74, 59, 76, 0.08);
+            border: 2px solid rgba(255, 183, 197, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .insta-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--deep-pink);
+            box-shadow: 0 12px 30px rgba(255, 143, 163, 0.25);
+        }
+
+        .insta-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, rgba(255, 183, 197, 0.3), rgba(226, 209, 249, 0.4));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .insta-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        .insta-card:hover .insta-img-wrapper img {
+            transform: scale(1.03);
+        }
+
+        .insta-icon-placeholder {
+            font-size: 3.5rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+            transition: transform 0.3s ease;
+        }
+
+        .insta-card:hover .insta-icon-placeholder {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        /* Hover Overlay */
+        .insta-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(74, 59, 76, 0.65);
+            backdrop-filter: blur(3px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: white;
+            font-weight: 700;
+        }
+
+        .insta-card:hover .insta-overlay {
+            opacity: 1;
+        }
+
+        .insta-overlay-stats {
+            display: flex;
+            gap: 18px;
+            font-size: 1.1rem;
+        }
+
+        .insta-view-btn {
+            background: var(--pure-white);
+            color: var(--text-dark);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .insta-view-btn:hover {
+            transform: scale(1.05);
+            background-color: var(--soft-pink);
+        }
+
+        /* Card Bottom Info */
+        .insta-card-footer {
+            padding: 14px;
+            text-align: left;
+            background: var(--pure-white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed var(--soft-pink);
+        }
+
+        .insta-caption {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6d586e;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 160px;
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #888;
+            font-weight: 700;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .like-btn.liked {
+            color: var(--deep-pink);
+        }
+
+        .like-btn:active {
+            transform: scale(1.3);
+        }
+
+        /* Floating Sparkle Animation */
+        .sparkle-particle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.2rem;
+            animation: floatUp 0.8s ease-out forwards;
+            z-index: 10;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.8);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50px) scale(1.4);
+            }
+        }
+
+        /* Cart Drawer */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(74, 59, 76, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1002;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background-color: var(--pure-white);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            z-index: 1003;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed var(--soft-pink);
+        }
+
+        .cart-header h3 {
+            font-family: 'Fredoka', cursive;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .close-cart-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .empty-cart-msg {
+            text-align: center;
+            color: #7a687c;
+            margin-top: 50px;
+            font-weight: 500;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-cream);
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 8px;
+            background-color: #ffffff;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            font-size: 0.85rem;
+            color: var(--deep-pink);
+            font-weight: 700;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .qty-btn {
+            background: var(--pure-white);
+            border: 1px solid var(--soft-pink);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .remove-item-btn {
+            background: none;
+            border: none;
+            color: #ff4d4d;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-left: 5px;
+        }
+
+        .cart-footer {
+            border-top: 2px dashed var(--soft-pink);
+            padding-top: 15px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Fredoka', cursive;
+            margin-bottom: 15px;
+        }
+
+        .checkout-btn {
+            background: linear-gradient(45deg, var(--soft-pink), var(--light-purple));
+            color: var(--text-dark);
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 143, 163, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 143, 163, 0.5);
+        }
+
+        /* Checkout Modal Styles */
+        .checkout-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            background-color: var(--pure-white);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1004;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 2px dashed var(--soft-pink);
+        }
+
+        .checkout-modal.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .checkout-header {
+            padding: 20px;
+            border-bottom: 2px dashed var(--soft-pink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .checkout-header h3 {
+            font-family: 'Fredoka', cursive;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .checkout-body {
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .checkout-summary {
+            background: var(--bg-cream);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .checkout-summary h4, .checkout-body h4 {
+            font-family: 'Fredoka', cursive;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .checkout-item-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #6d586e;
+        }
+
+        .checkout-total-line {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px dashed var(--soft-pink);
+            padding-top: 10px;
+            margin-top: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--deep-pink);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            padding: 10px 14px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--deep-pink);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--pure-white);
+            text-align: center;
+            padding: 30px;
+            border-top: 2px dashed var(--light-purple);
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: #7a687c;
+        }
+
+        footer .brand-credit {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        footer .dev-credit {
+            margin-top: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--deep-pink);
+        }
+
+        /* --- MOBILE RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 15px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 12px;
+                font-size: 0.85rem;
+            }
+
+            .pixiwishh-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding: 50px 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 25px;
+            }
+
+            .container {
+                margin: 30px auto;
+                padding: 0 15px;
+            }
+
+            .deals-card-large {
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .deals-content h3 {
+                font-size: 1.6rem;
+            }
+
+            .about-section {
+                padding: 25px 20px;
+                margin: 40px 15px;
+            }
+
+            .about-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .cart-drawer {
+                max-width: 100%;
+                padding: 20px;
+            }
+
+            .checkout-modal {
+                width: 95%;
+                max-height: 85vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        ✨ Free delivery on orders over 1500 PKR ✨
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="pixiwishh-header">
+            <img src="logo.jpeg" alt="PixiWishh Logo" class="header-logo">
+            <h1>PixiWishh 💫</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#best-sellers">Best Sellers ⭐</a></li>
+            <li class="dropdown">
+                <a href="#shop">Categories ▾</a>
+                <div class="dropdown-content">
+                    <a href="#bracelets">Bracelets</a>
+                    <a href="#earrings">Earrings</a>
+                    <a href="#phone-charms">Phone Charms</a>
+                    <a href="#rings">Rings</a>
+                </div>
+            </li>
+            <li><a href="#deals">Deals</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#social">Instagram</a></li>
+            <li>
+                <button class="cart-link-btn" id="open-cart-btn">
+                    🛍️ Cart <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </li>
+        </ul>
+    </header>
+
+    <!-- Slide-out Shopping Cart -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Bag 🛍️</h3>
+            <button class="close-cart-btn" id="close-cart-btn">✖</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <p class="empty-cart-msg">Your shopping bag is empty! 🌸</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">0 PKR</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout ✨</button>
+        </div>
+    </div>
+
+    <!-- Banner Section / Hero -->
+    <section class="hero" id="hero">
+        <h1>Make a Wish, Wear the <span>Magic</span> ✨</h1>
+        <div class="hero-tagline">pixiwishh by ESHAAL </div>
+        <p>Discover cute, trendy, and funky handmade jewelry, phone charms, and accessories crafted to add sparkle to your everyday look.</p>
+        <a href="#best-sellers" class="cta-btn">Shop Best Sellers ⭐</a>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section class="container" id="best-sellers">
+        <h2 class="section-title">Best Sellers ⭐</h2>
+        <div class="grid-4">
+            
+            <!-- Best Seller 1 -->
+            <div class="card">
+                <span class="badge-best-seller">Best Seller 🔥</span>
+                <div>
+                    <div class="img-wrapper">
+                        <img src="best sellers 1.PNG" alt="Strawberry Dreams Phone Charm" class="product-img">
+                    </div>
+                    <h3>Strawberry Dreams Phone Charm</h3>
+                    <span class="price">400 PKR</span>
+                    <p>Fruit basket inspired phone charm with star beads, cherry red accents, and a juicy strawberry pendant.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Strawberry Dreams Phone Charm" data-price="400" data-img="best sellers 1.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <!-- Best Seller 2 -->
+            <div class="card">
+                <span class="badge-best-seller">Best Seller 🔥</span>
+                <div>
+                    <div class="img-wrapper">
+                        <img src="best sellers 2.PNG" alt="Sanrio Charm Bracelets (Kuromi & Melody)" class="product-img">
+                    </div>
+                    <h3>Sanrio Charm Bracelets</h3>
+                    <span class="price">550 PKR each</span>
+                    <p>Choose your vibe! Dark & Dreamy Kuromi or Pretty in Pink My Melody charm bracelets with bows and stars.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Sanrio Charm Bracelet" data-price="550" data-img="best sellers 2.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <!-- Best Seller 3 -->
+            <div class="card">
+                <span class="badge-best-seller">Best Seller 🔥</span>
+                <div>
+                    <div class="img-wrapper">
+                        <img src="best sellers 3.PNG" alt="Cute Charm Dangle Earrings Collection" class="product-img">
+                    </div>
+                    <h3>Cute Charm Dangle Earrings</h3>
+                    <span class="price">300 PKR each</span>
+                    <p>Handmade dangle earrings featuring metal hearts, pink stars, bow pearls, and charming gingham backings.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Cute Charm Dangle Earrings" data-price="300" data-img="best sellers 3.PNG">Add to Cart 🛍️</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Shop by Category Section -->
+    <section class="container" id="shop">
+        <h2 class="section-title">Shop by Category 🪄</h2>
+        
+        <div class="grid-4">
+            <a href="#bracelets" style="text-decoration: none; color: inherit;">
+                <div class="card">
+                    <div class="card-icon">💎</div>
+                    <h3>Bracelets</h3>
+                    <p>Stackable, shimmering wrist candy made for every mood.</p>
+                    <div class="sub-categories">
+                        <span class="tag">Charm</span>
+                        <span class="tag">Beaded</span>
+                        <span class="tag">Custom</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#earrings" style="text-decoration: none; color: inherit;">
+                <div class="card">
+                    <div class="card-icon">✨</div>
+                    <h3>Earrings</h3>
+                    <p>Handmade dangle earrings, bows, and sparkly stars to frame your face.</p>
+                    <div class="sub-categories">
+                        <span class="tag">Dangle</span>
+                        <span class="tag">Pearls</span>
+                        <span class="tag">Stars</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#phone-charms" style="text-decoration: none; color: inherit;">
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>Phone Charms</h3>
+                    <p>Funky, bead-heavy straps for ultimate aesthetic vibes.</p>
+                    <div class="sub-categories">
+                        <span class="tag">Y2K Beads</span>
+                        <span class="tag">Stars</span>
+                        <span class="tag">Custom</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#rings" style="text-decoration: none; color: inherit;">
+                <div class="card">
+                    <div class="card-icon">💍</div>
+                    <h3>Rings</h3>
+                    <p>Sparkly stackable rings to complete your hand stack.</p>
+                    <div class="sub-categories">
+                        <span class="tag tag-soon">Coming Soon ✨</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Bracelets Collection Section -->
+    <section class="container" id="bracelets">
+        <h2 class="section-title">Bracelets Collection 💎</h2>
+        <div class="grid-4">
+            
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="beaded bracelet.PNG" alt="The Powerpuff Girls Bracelet" class="product-img">
+                    </div>
+                    <h3>The Powerpuff Girls Bracelet</h3>
+                    <span class="price">350 PKR</span>
+                    <p>Cute Blossom, Bubbles, and Buttercup themed beaded wristwear.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="The Powerpuff Girls Bracelet" data-price="350" data-img="beaded bracelet.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="charms bracelet.PNG" alt="Cherry Pearl Charm Bracelet" class="product-img">
+                    </div>
+                    <h3>Cherry Pearl Charm Bracelet</h3>
+                    <span class="price">600 PKR</span>
+                    <p>Sweetest mix of glass pearls, star charms, and cute cherry accents.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Cherry Pearl Charm Bracelet" data-price="600" data-img="charms bracelet.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="custom bracelet.PNG" alt="Custom Name Bracelet" class="product-img">
+                    </div>
+                    <h3>Custom Name Bracelet</h3>
+                    <span class="price">300 PKR</span>
+                    <p>Personalized black beaded bracelet customized with your favorite name or word.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Custom Name Bracelet" data-price="300" data-img="custom bracelet.PNG">Add to Cart 🛍️</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Phone Charms Collection Section -->
+    <section class="container" id="phone-charms">
+        <h2 class="section-title">Phone Charms Collection 📱</h2>
+        <div class="grid-4">
+            
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="phone charm.PNG" alt="Strawberry Dreams Phone Strap" class="product-img">
+                    </div>
+                    <h3>Strawberry Dreams Phone Strap</h3>
+                    <span class="price">400 PKR</span>
+                    <p>Chunky beads, star details, and cute strawberry charms for your phone.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Strawberry Dreams Phone Strap" data-price="400" data-img="phone charm.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="phone charm 2.PNG" alt="The Stardust Phone Charm Set" class="product-img">
+                    </div>
+                    <h3>The Stardust Set</h3>
+                    <span class="price">450 PKR</span>
+                    <p>Grunge fairy aesthetic with dark beads, metallic star charms, and delicate chain details.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="The Stardust Set" data-price="450" data-img="phone charm 2.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="phone charm 3.PNG" alt="Coquette & Galaxy Beaded Charm Collection" class="product-img">
+                    </div>
+                    <h3>Coquette & Galaxy Charm Collection</h3>
+                    <span class="price">450 PKR</span>
+                    <p>Dainty ribbon bows, key-to-the-galaxy charms, hearts, and pastel beaded aesthetic straps.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Coquette & Galaxy Charm Collection" data-price="450" data-img="phone charm 3.PNG">Add to Cart 🛍️</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Earrings Collection Section -->
+    <section class="container" id="earrings">
+        <h2 class="section-title">Earrings Collection ✨</h2>
+        <div class="grid-4">
+            
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="earrings.PNG" alt="Celestial Pearl Star Earrings" class="product-img">
+                    </div>
+                    <h3>Celestial Pearl Star Earrings</h3>
+                    <span class="price">300 PKR</span>
+                    <p>Dreamy double glass pearls styled with celestial dark star charm pendants.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Celestial Pearl Star Earrings" data-price="300" data-img="earrings.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="earings 1.PNG" alt="Sweet Heart Dangle Earrings" class="product-img">
+                    </div>
+                    <h3>Sweet Heart Dangle Earrings</h3>
+                    <span class="price">300 PKR</span>
+                    <p>Minimalist open-heart drop earrings mounted on cute pink gingham carding.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Sweet Heart Dangle Earrings" data-price="300" data-img="earings 1.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="earings 2.PNG" alt="Ruby Star Dangle Earrings" class="product-img">
+                    </div>
+                    <h3>Ruby Star Dangle Earrings</h3>
+                    <span class="price">300 PKR</span>
+                    <p>Chic black and cherry red beaded drop earrings with metallic star charms.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Ruby Star Dangle Earrings" data-price="300" data-img="earings 2.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="earings 3.PNG" alt="Coquette Pearl Bow Earrings" class="product-img">
+                    </div>
+                    <h3>Coquette Pearl Bow Earrings</h3>
+                    <span class="price">300 PKR</span>
+                    <p>Elegant white pearl ribbon bows complete with floating pearl heart drops.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Coquette Pearl Bow Earrings" data-price="300" data-img="earings 3.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="earings 4.PNG" alt="Pastel Pink Star Earrings" class="product-img">
+                    </div>
+                    <h3>Pastel Pink Star Earrings</h3>
+                    <span class="price">300 PKR</span>
+                    <p>Translucent clear beads paired with cute pastel pink star pendants.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Pastel Pink Star Earrings" data-price="300" data-img="earings 4.PNG">Add to Cart 🛍️</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="earings 5.PNG" alt="Dreamy Purple Star Earrings" class="product-img">
+                    </div>
+                    <h3>Dreamy Purple Star Earrings</h3>
+                    <span class="price">300 PKR</span>
+                    <p>Faceted magenta crystal beads paired with soft lilac star charms.</p>
+                </div>
+                <button class="add-to-cart-btn" data-name="Dreamy Purple Star Earrings" data-price="300" data-img="earings 5.PNG">Add to Cart 🛍️</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Rings Collection Section -->
+    <section class="container" id="rings">
+        <h2 class="section-title">Rings Collection 💍</h2>
+        <div class="coming-soon-card">
+            <div class="coming-soon-icon">✨ 💍 ✨</div>
+            <h3>New Collection Coming Soon!</h3>
+            <p>Sparkly, stackable ring designs are on their way. Check back soon!</p>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section class="container" id="deals">
+        <h2 class="section-title">Special Deals & Discounts 🏷️</h2>
+        <div class="deals-card-large">
+            <div class="deals-content">
+                <h3>Necklace & Earring Bundle Set</h3>
+                <div class="deal-price">Only 600 PKR ✨</div>
+                <p>Grab our gorgeous matching necklace and earring set at a special limited-time promotional price! Perfect for gifting or treating yourself.</p>
+                <div class="sub-categories" style="justify-content: flex-start; margin-bottom: 20px;">
+                    <span class="tag" style="background: white;">Bundle & Save</span>
+                    <span class="tag" style="background: white;">Limited Time</span>
+                </div>
+                <button class="add-to-cart-btn deal-cart-btn" data-name="Necklace & Earring Bundle Set" data-price="600" data-img="deal.png.PNG">Add Bundle to Cart 🛍️</button>
+            </div>
+            <div class="deals-image-container">
+                <img src="deal.png.PNG" alt="Special Deal Necklace and Earring Set" class="deal-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- About PixiWish Section -->
+    <section class="about-section" id="about">
+        <h2>About PixiWishh 💫</h2>
+        <p>PixiWishh by eshaalfatima is your go-to destination for all things cute, sparkly, and handmade. Every piece of jewelry and accessory is crafted with love and magic to help you express your unique style every single day!</p>
+    </section>
+
+    <!-- Interactive Instagram / Social Media Section -->
+    <section class="social-section" id="social">
+        <h2 class="section-title">Follow Our Sparkle 📸</h2>
+        
+        <div class="social-header-wrapper">
+            <a href="https://instagram.com/pixiwishh" target="_blank" class="social-handle-btn">
+                <span>📸 Follow @pixiwishh</span>
+            </a>
+        </div>
+
+        <div class="instagram-grid">
+            <!-- Insta Post 1 -->
+            <div class="insta-card" onclick="triggerSparkle(event, this)">
+                <div class="insta-img-wrapper">
+                    <img src="best sellers 2.PNG" alt="Sanrio Bracelets Post" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="insta-icon-placeholder" style="display:none;">💖</div>
+                    <div class="insta-overlay">
+                        <div class="insta-overlay-stats">
+                            <span>❤️ <span class="stats-count">248</span></span>
+                            <span>💬 18</span>
+                        </div>
+                        <a href="https://instagram.com/pixiwishh" target="_blank" rel="noopener noreferrer" class="insta-view-btn" onclick="event.stopPropagation()">View on Insta 📸</a>
+                    </div>
+                </div>
+                <div class="insta-card-footer">
+                    <span class="insta-caption">Sanrio Kuromi & Melody drop! 🎀</span>
+                    <button class="like-btn" onclick="toggleLike(event, this)">
+                        <span class="heart-icon">🤍</span> <span class="like-count">248</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Insta Post 2 -->
+            <div class="insta-card" onclick="triggerSparkle(event, this)">
+                <div class="insta-img-wrapper">
+                    <img src="phone charm.PNG" alt="Strawberry Phone Strap Post" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="insta-icon-placeholder" style="display:none;">✨</div>
+                    <div class="insta-overlay">
+                        <div class="insta-overlay-stats">
+                            <span>❤️ <span class="stats-count">192</span></span>
+                            <span>💬 12</span>
+                        </div>
+                        <a href="https://instagram.com/pixiwishh" target="_blank" rel="noopener noreferrer" class="insta-view-btn" onclick="event.stopPropagation()">View on Insta 📸</a>
+                    </div>
+                </div>
+                <div class="insta-card-footer">
+                    <span class="insta-caption">Strawberry aesthetic straps 🍓</span>
+                    <button class="like-btn" onclick="toggleLike(event, this)">
+                        <span class="heart-icon">🤍</span> <span class="like-count">192</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Insta Post 3 -->
+            <div class="insta-card" onclick="triggerSparkle(event, this)">
+                <div class="insta-img-wrapper">
+                    <img src="best sellers 3.PNG" alt="Cute Earrings Post" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="insta-icon-placeholder" style="display:none;">🎀</div>
+                    <div class="insta-overlay">
+                        <div class="insta-overlay-stats">
+                            <span>❤️ <span class="stats-count">310</span></span>
+                            <span>💬 25</span>
+                        </div>
+                        <a href="https://instagram.com/pixiwishh" target="_blank" rel="noopener noreferrer" class="insta-view-btn" onclick="event.stopPropagation()">View on Insta 📸</a>
+                    </div>
+                </div>
+                <div class="insta-card-footer">
+                    <span class="insta-caption">Coquette bow earrings ✨</span>
+                    <button class="like-btn" onclick="toggleLike(event, this)">
+                        <span class="heart-icon">🤍</span> <span class="like-count">310</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Insta Post 4 -->
+            <div class="insta-card" onclick="triggerSparkle(event, this)">
+                <div class="insta-img-wrapper">
+                    <img src="custom bracelet.PNG" alt="Custom Bracelet Post" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="insta-icon-placeholder" style="display:none;">💫</div>
+                    <div class="insta-overlay">
+                        <div class="insta-overlay-stats">
+                            <span>❤️ <span class="stats-count">175</span></span>
+                            <span>💬 9</span>
+                        </div>
+                        <a href="https://instagram.com/pixiwishh" target="_blank" rel="noopener noreferrer" class="insta-view-btn" onclick="event.stopPropagation()">View on Insta 📸</a>
+                    </div>
+                </div>
+                <div class="insta-card-footer">
+                    <span class="insta-caption">Custom beaded magic 💫</span>
+                    <button class="like-btn" onclick="toggleLike(event, this)">
+                        <span class="heart-icon">🤍</span> <span class="like-count">175</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="brand-credit">pixiwishh by <a href="https://instagram.com/eshaalfatima___" target="_blank" rel="noopener noreferrer" style="color: #ff85a1;">@eshaalfatima___</a></p>
+        <p>&copy; 2026 PixiWishh. Crafted with love, stars, and sparkles ✨</p>
+        <p class="dev-credit">Made by Ahmad 💻✨</p>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div class="cart-overlay" id="checkout-overlay"></div>
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-header">
+            <h3>Checkout 🌸</h3>
+            <button class="close-cart-btn" id="close-checkout-btn">✖</button>
+        </div>
+        
+        <div class="checkout-body">
+            <div class="checkout-summary">
+                <h4>Order Summary</h4>
+                <div id="checkout-items-list"></div>
+                <div class="checkout-total-line">
+                    <span>Total Amount:</span>
+                    <strong id="checkout-total-price">0 PKR</strong>
+                </div>
+            </div>
+
+            <form id="checkout-form" action="https://formspree.io/f/mzeprjyl" method="POST">
+                <h4>Shipping Information</h4>
+                <div class="form-group">
+                    <label for="cust-name">Full Name *</label>
+                    <input type="text" id="cust-name" name="customer_name" required placeholder="e.g. Eshaal Fatima">
+                </div>
+                <div class="form-group">
+                    <label for="cust-phone">Phone / WhatsApp *</label>
+                    <input type="tel" id="cust-phone" name="customer_phone" required placeholder="03XXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label for="cust-address">Delivery Address *</label>
+                    <textarea id="cust-address" name="delivery_address" rows="3" required placeholder="House/Street no, Area, City"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="cust-payment">Payment Method</label>
+                    <select id="cust-payment" name="payment_method">
+                        <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                        <option value="Bank Transfer / JazzCash">Bank Transfer / JazzCash</option>
+                    </select>
+                </div>
+                <button type="submit" class="checkout-btn" style="margin-top: 15px;">Place Order ✨</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shopping Cart & Social Interactivity JavaScript -->
+    <script>
+        let cart = [];
+
+        const openCartBtn = document.getElementById('open-cart-btn');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const cartCount = document.getElementById('cart-count');
+
+        function toggleCart(show) {
+            if (show) {
+                cartDrawer.classList.add('open');
+                cartOverlay.classList.add('open');
+            } else {
+                cartDrawer.classList.remove('open');
+                cartOverlay.classList.remove('open');
+            }
+        }
+
+        openCartBtn.addEventListener('click', () => toggleCart(true));
+        closeCartBtn.addEventListener('click', () => toggleCart(false));
+        cartOverlay.addEventListener('click', () => toggleCart(false));
+
+        document.addEventListener('click', function (e) {
+            if (e.target && e.target.classList.contains('add-to-cart-btn')) {
+                const button = e.target;
+                const name = button.getAttribute('data-name');
+                const price = parseInt(button.getAttribute('data-price'), 10);
+                const img = button.getAttribute('data-img');
+
+                if (name && !isNaN(price)) {
+                    addToCart(name, price, img);
+                    toggleCart(true);
+                }
+            }
+        });
+
+        function addToCart(name, price, img) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, img, quantity: 1 });
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+            
+            const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItemsCount;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Your shopping bag is empty! 🌸</p>';
+                cartTotalPrice.textContent = '0 PKR';
+                return;
+            }
+
+            let grandTotal = 0;
+
+            cart.forEach((item, index) => {
+                grandTotal += item.price * item.quantity;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+
+                const imageSrc = item.img ? item.img : 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="100%" height="100%" fill="%23f7e1ee"/><text x="50%" y="50%" font-size="20" text-anchor="middle" dominant-baseline="central">✨</text></svg>';
+
+                itemDiv.innerHTML = `
+                    <img src="${imageSrc}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">${item.price} PKR</div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-item-btn" onclick="removeItem(${index})">🗑️</button>
+                `;
+
+                cartItemsContainer.appendChild(itemDiv);
+            });
+
+            cartTotalPrice.textContent = `${grandTotal} PKR`;
+        }
+
+        function updateQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            renderCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        const checkoutDrawerBtn = document.querySelector('.cart-footer .checkout-btn');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const checkoutOverlay = document.getElementById('checkout-overlay');
+        const closeCheckoutBtn = document.getElementById('close-checkout-btn');
+        const checkoutItemsList = document.getElementById('checkout-items-list');
+        const checkoutTotalPrice = document.getElementById('checkout-total-price');
+        const checkoutForm = document.getElementById('checkout-form');
+
+        function toggleCheckout(show) {
+            if (show) {
+                if (cart.length === 0) {
+                    alert('Your bag is empty! Add items before checking out. 🌸');
+                    return;
+                }
+                populateCheckoutSummary();
+                toggleCart(false);
+                checkoutModal.classList.add('open');
+                checkoutOverlay.classList.add('open');
+            } else {
+                checkoutModal.classList.remove('open');
+                checkoutOverlay.classList.remove('open');
+            }
+        }
+
+        function populateCheckoutSummary() {
+            checkoutItemsList.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                const line = document.createElement('div');
+                line.className = 'checkout-item-line';
+                line.innerHTML = `
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span>${itemTotal} PKR</span>
+                `;
+                checkoutItemsList.appendChild(line);
+            });
+
+            const deliveryFee = 200;
+            const deliveryLine = document.createElement('div');
+            deliveryLine.className = 'checkout-item-line';
+            deliveryLine.innerHTML = `
+                <span>Delivery Fee</span>
+                <span>${deliveryFee} PKR</span>
+            `;
+            checkoutItemsList.appendChild(deliveryLine);
+
+            const grandTotal = subtotal + deliveryFee;
+            checkoutTotalPrice.textContent = `${grandTotal} PKR`;
+        }
+
+        if (checkoutDrawerBtn) {
+            checkoutDrawerBtn.addEventListener('click', () => toggleCheckout(true));
+        }
+        if (closeCheckoutBtn) {
+            closeCheckoutBtn.addEventListener('click', () => toggleCheckout(false));
+        }
+        if (checkoutOverlay) {
+            checkoutOverlay.addEventListener('click', () => toggleCheckout(false));
+        }
+
+        if (checkoutForm) {
+            checkoutForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                if (cart.length === 0) {
+                    alert('Your bag is empty! Add items before placing an order. 🌸');
+                    return;
+                }
+
+                let orderLines = [];
+                let subtotal = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+                    orderLines.push(`${item.name} x${item.quantity} — ${itemTotal} PKR`);
+                });
+
+                const deliveryFee = 200;
+                orderLines.push(`Delivery Fee — ${deliveryFee} PKR`);
+                let grandTotal = subtotal + deliveryFee;
+
+                const addHidden = (name, value) => {
+                    let input = checkoutForm.querySelector(`input[name="${name}"]`);
+                    if (!input) {
+                        input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = name;
+                        checkoutForm.appendChild(input);
+                    }
+                    input.value = value;
+                };
+
+                addHidden('order_items', orderLines.join('\n'));
+                addHidden('order_total', `${grandTotal} PKR`);
+                addHidden('subject', `New PixiWishh Order — ${grandTotal} PKR`);
+
+                const formData = new FormData(checkoutForm);
+
+                fetch(checkoutForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(async response => {
+                    if (response.ok) {
+                        alert('Order received! 💖✨\n\nThank you for shopping with PixiWishh. We will contact you shortly to confirm your order.');
+
+                        cart = [];
+                        renderCart();
+                        checkoutForm.reset();
+                        toggleCheckout(false);
+                    } else {
+                        let message = 'Something went wrong while sending your order.';
+                        try {
+                            const data = await response.json();
+                            if (data && data.errors && data.errors.length) {
+                                message = data.errors.map(err => err.message).join('\n');
+                            }
+                        } catch (_) {}
+                        alert(message + '\n\nPlease try again.');
+                    }
+                })
+                .catch(() => {
+                    alert('Unable to send the order right now. Please check your internet connection and try again.');
+                });
+            });
+        }
+
+        function toggleLike(event, btn) {
+            event.stopPropagation();
+            const heartIcon = btn.querySelector('.heart-icon');
+            const likeCount = btn.querySelector('.like-count');
+            const card = btn.closest('.insta-card');
+            const overlayStats = card ? card.querySelector('.stats-count') : null;
+            
+            let count = parseInt(likeCount.textContent, 10);
+
+            if (btn.classList.contains('liked')) {
+                btn.classList.remove('liked');
+                heartIcon.textContent = '🤍';
+                count--;
+            } else {
+                btn.classList.add('liked');
+                heartIcon.textContent = '💖';
+                count++;
+                createFloatingParticle(event.clientX, event.clientY, '💖');
+            }
+
+            likeCount.textContent = count;
+            if (overlayStats) overlayStats.textContent = count;
+        }
+
+        function triggerSparkle(event, card) {
+            const sparkles = ['✨', '💖', '💫', '🌸'];
+            const randomSparkle = sparkles[Math.floor(Math.random() * sparkles.length)];
+            createFloatingParticle(event.clientX, event.clientY, randomSparkle);
+        }
+
+        function createFloatingParticle(x, y, symbol) {
+            const particle = document.createElement('span');
+            particle.className = 'sparkle-particle';
+            particle.textContent = symbol;
+            particle.style.left = `${x - 12}px`;
+            particle.style.top = `${y - 20}px`;
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 800);
+        }
+    </script>
+</body>
+</html>
